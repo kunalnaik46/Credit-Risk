@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Credit Ledger — Credit Risk Assessment using SHAP banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b16"/>
+      <stop offset="55%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#08101f"/>
+    </linearGradient>
+
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orangeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+
+    <linearGradient id="topBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#3b82f6" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#f97316" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="barOrange" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+
+    <linearGradient id="gaugeArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+
+    <linearGradient id="markBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#1e2d47" stroke-width="0.7" stroke-opacity="0.42"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="8" y="8" width="1184" height="304" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main Card -->
+  <g clip-path="url(#cardClip)">
+    <rect x="8" y="8" width="1184" height="304" rx="20" fill="url(#bgGrad)"/>
+    <rect x="8" y="8" width="1184" height="304" fill="url(#grid)"/>
+
+    <!-- Ambient Animated Glow Orbs -->
+    <circle cx="190" cy="40" r="280" fill="url(#blueGlow)">
+      <animate attributeName="cx" values="190;245;190" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="40;75;40" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1010" cy="240" r="270" fill="url(#orangeGlow)">
+      <animate attributeName="cx" values="1010;960;1010" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="240;190;240" dur="9s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Diagonal Shimmer Sweep -->
+    <rect x="-320" y="0" width="280" height="320" fill="url(#shimmer)" transform="skewX(-20)">
+      <animate attributeName="x" values="-360;1550;1550" keyTimes="0;0.35;1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Animated Top Beam -->
+    <rect x="8" y="8" width="1184" height="2.5" fill="url(#topBeam)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Card Border -->
+  <rect x="8" y="8" width="1184" height="304" rx="20" fill="none" stroke="#1e3252" stroke-width="1.5"/>
+
+  <!-- Left Content: Brand Mark -->
+  <g transform="translate(56, 50)">
+    <rect width="54" height="54" rx="14" fill="url(#markBg)" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="14" y="30" width="6" height="12" rx="3" fill="#60a5fa">
+      <animate attributeName="height" values="12;16;12" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="30;26;30" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="24" y="22" width="6" height="20" rx="3" fill="#93c5fd">
+      <animate attributeName="height" values="20;14;20" dur="2.6s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="22;28;22" dur="2.6s" begin="0.3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="34" y="13" width="6" height="29" rx="3" fill="url(#barOrange)">
+      <animate attributeName="height" values="29;22;29" dur="2.6s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="13;20;13" dur="2.6s" begin="0.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Eyebrow & Title -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="128" y="69" font-size="12" font-weight="700" letter-spacing="2.2" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">CREDIT RISK ASSESSMENT &#183; ML + WEB APP</text>
+    <text x="128" y="102" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#f1f5f9">Credit <tspan fill="url(#titleAccent)">Ledger</tspan></text>
+
+    <text x="56" y="152" font-size="17" font-weight="500" fill="#cbd5e1">XGBoost default-probability scoring with sigmoid calibration,</text>
+    <text x="56" y="177" font-size="17" font-weight="500" fill="#94a3b8">SHAP explainability, and a FastAPI dark-mode dashboard.</text>
+  </g>
+
+  <!-- Animated Accent Divider -->
+  <rect x="56" y="198" width="160" height="3" rx="1.5" fill="url(#topBeam)">
+    <animate attributeName="width" values="120;240;120" dur="5s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Bottom Stat Pills -->
+  <g transform="translate(56, 222)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <rect width="154" height="58" rx="12" fill="#0d192f" stroke="#1e3252" stroke-width="1"/>
+    <text x="18" y="27" font-size="20" font-weight="800" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">32,581</text>
+    <text x="18" y="45" font-size="10.5" font-weight="600" letter-spacing="1" fill="#60a5fa">DATASET ROWS</text>
+
+    <g transform="translate(170, 0)">
+      <rect width="162" height="58" rx="12" fill="#0d192f" stroke="#1e3252" stroke-width="1"/>
+      <text x="18" y="27" font-size="20" font-weight="800" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">0.9388</text>
+      <text x="18" y="45" font-size="10.5" font-weight="600" letter-spacing="1" fill="#fb923c">5-FOLD ROC-AUC</text>
+    </g>
+
+    <g transform="translate(348, 0)">
+      <rect width="154" height="58" rx="12" fill="#0d192f" stroke="#1e3252" stroke-width="1"/>
+      <text x="18" y="27" font-size="20" font-weight="800" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">92%</text>
+      <text x="18" y="45" font-size="10.5" font-weight="600" letter-spacing="1" fill="#60a5fa">TEST ACCURACY</text>
+    </g>
+
+    <g transform="translate(518, 0)">
+      <rect width="150" height="58" rx="12" fill="#0d192f" stroke="#1e3252" stroke-width="1"/>
+      <text x="18" y="27" font-size="20" font-weight="800" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">11</text>
+      <text x="18" y="45" font-size="10.5" font-weight="600" letter-spacing="1" fill="#fb923c">RISK FACTORS</text>
+    </g>
+  </g>
+
+  <!-- Right Live Risk Gauge Preview Card -->
+  <g transform="translate(792, 42)">
+    <rect width="352" height="238" rx="16" fill="#0b1528" fill-opacity="0.92" stroke="#243a5e" stroke-width="1.2"/>
+    <rect x="28" y="0" width="296" height="1.5" fill="url(#topBeam)"/>
+
+    <!-- Card Header -->
+    <text x="24" y="34" font-size="12" font-weight="700" letter-spacing="1.2" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">LIVE RISK GAUGE</text>
+    <g transform="translate(262, 22)">
+      <rect width="68" height="20" rx="10" fill="#f97316" fill-opacity="0.14" stroke="#f97316" stroke-opacity="0.4" stroke-width="0.9"/>
+      <circle cx="13" cy="10" r="3.5" fill="#fb923c">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="23" y="13.5" font-size="9.5" font-weight="700" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">API</text>
+    </g>
+
+    <!-- Semicircle Gauge Track (center 176, 158, r=86, length=270.18) -->
+    <path d="M 90 158 A 86 86 0 0 1 262 158" fill="none" stroke="#182742" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Animated Gauge Fill -->
+    <path d="M 90 158 A 86 86 0 0 1 262 158" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="270.18" stroke-dashoffset="210">
+      <animate attributeName="stroke-dashoffset" values="238;54;196;238" keyTimes="0;0.45;0.82;1" dur="6.5s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Threshold Tick Mark (at 50% visual preview) -->
+    <line x1="176" y1="60" x2="176" y2="85" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Center Readout Bars -->
+    <text x="176" y="140" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="1.4" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">EST. DEFAULT</text>
+    <text x="176" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Probability Score</text>
+
+    <!-- Bottom Legend Pills -->
+    <g transform="translate(26, 188)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="600">
+      <rect width="142" height="28" rx="8" fill="#2563eb" fill-opacity="0.16" stroke="#3b82f6" stroke-opacity="0.4"/>
+      <circle cx="17" cy="14" r="4" fill="#60a5fa"/>
+      <text x="29" y="18" fill="#bfdbfe">LOW RISK ZONE</text>
+
+      <g transform="translate(158, 0)">
+        <rect width="142" height="28" rx="8" fill="#f97316" fill-opacity="0.14" stroke="#f97316" stroke-opacity="0.42"/>
+        <circle cx="17" cy="14" r="4" fill="#fb923c"/>
+        <text x="29" y="18" fill="#fed7aa">HIGH RISK ZONE</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,87 +1,142 @@
-# Credit Ledger — Credit Risk Assessment using SHAP
+<div align="center">
 
-An end-to-end machine learning project and web application for estimating loan default risk using **XGBoost**, **scikit-learn** probability calibration, **SHAP** explainability, and a **FastAPI** web interface (**Credit Ledger**).
+<img src="./assets/hero.svg" alt="Credit Ledger — Credit Risk Assessment using SHAP" width="100%" />
+
+<br />
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10-2563eb?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10" />
+  <img src="https://img.shields.io/badge/XGBoost-2.1.4-ea580c?style=for-the-badge&logo=xgboost&logoColor=white" alt="XGBoost 2.1.4" />
+  <img src="https://img.shields.io/badge/scikit--learn-1.7.2-1d4ed8?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.7.2" />
+  <img src="https://img.shields.io/badge/SHAP-0.49.1-f97316?style=for-the-badge" alt="SHAP 0.49.1" />
+  <img src="https://img.shields.io/badge/FastAPI-Serving-0f172a?style=for-the-badge&logo=fastapi&logoColor=60a5fa" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Deploy-Render-0f172a?style=for-the-badge&logo=render&logoColor=fb923c" alt="Render Deployment" />
+</p>
+
+<p>
+  <a href="#overview">Overview</a> &nbsp;&bull;&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;&bull;&nbsp;
+  <a href="#model-performance">Performance</a> &nbsp;&bull;&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;&bull;&nbsp;
+  <a href="#api-reference">API</a> &nbsp;&bull;&nbsp;
+  <a href="#deployment">Deployment</a>
+</p>
+
+</div>
 
 ---
 
-## Features
+## Overview
 
-- **Model Training & Explainability ([Credit_Risk.ipynb](Credit_Risk.ipynb))**
-  - Exploratory data analysis, deduplication, and outlier filtering on `credit_risk_dataset.csv` (32,581 rows, 12 columns).
-  - Class imbalance handling and preprocessing pipelines (`ColumnTransformer` with median imputation, one-hot encoding, and scaling for Logistic Regression).
-  - 5-fold stratified cross-validation comparing **Logistic Regression** vs. **XGBoost**.
-  - Hyperparameter tuning with `RandomizedSearchCV` (150 candidates × 5 folds optimizing `average_precision`).
-  - Sigmoid probability calibration via `CalibratedClassifierCV(method="sigmoid", cv=5)`.
-  - Global (`summary_plot`) and local (`waterfall`) feature attribution with **SHAP** (`TreeExplainer`).
-  - False positive / false negative error analysis and model export via `joblib`.
-- **FastAPI Backend ([main.py](main.py))**
-  - Loads `credit_risk_model.pkl` and `best_threshold.pkl` on startup via FastAPI lifespan hooks.
-  - Exposes `POST /predict` with Pydantic request validation and interactive Swagger docs at `/docs`.
-  - Serves the frontend directly from `static/` at `/`.
-- **Credit Ledger Web UI ([static/](static/))**
-  - Dark navy, blue, and orange responsive interface with automatic **loan-to-income ratio** calculation and progress indicator (highlights in orange at `>= 35%`).
-  - Built-in **Load example** button for quick testing.
-  - Animated SVG semicircular probability gauge with decision-threshold marker, linear probability-vs-threshold bar, cutoff delta badge, and loan summary cards.
-- **Deployment Ready ([render.yaml](render.yaml))**
-  - Preconfigured Render web service blueprint (`credit-ledger`).
+**Credit Ledger** is an end-to-end credit risk assessment project that predicts loan default probability from borrower and loan characteristics using a calibrated **XGBoost** pipeline, **SHAP** model explanations, and a dark-mode **FastAPI** web application.
+
+| Layer | Highlights |
+| :--- | :--- |
+| **Machine Learning** | Data validation, class imbalance handling, 5-fold stratified CV, `RandomizedSearchCV` tuning (150 candidates × 5 folds), sigmoid calibration (`CalibratedClassifierCV`) |
+| **Explainability** | Global (`shap.summary_plot`) and local (`shap.plots.waterfall`) attributions via `shap.TreeExplainer` inside [Credit_Risk.ipynb](Credit_Risk.ipynb) |
+| **Backend API** | [main.py](main.py) powered by **FastAPI** + **Pydantic** validation, serving `POST /predict` and Swagger docs at `/docs` |
+| **Web Interface** | Responsive dark navy/blue/orange **Credit Ledger** UI ([static/](static/)) with live loan-to-income ratio bar, animated SVG risk gauge, cutoff marker, and example loader |
+| **Deployment** | Ready-to-deploy **Render** blueprint ([render.yaml](render.yaml)) |
 
 ---
 
-## Project Structure
+## Architecture
+
+<div align="center">
+  <img src="./assets/architecture.svg" alt="Credit Ledger end-to-end ML and FastAPI pipeline" width="100%" />
+</div>
+
+<br />
+
+<details>
+<summary><b>📂 View Project Structure</b></summary>
 
 ```text
 Credit-Risk-Assesment-using-SHAP/
-├── main.py                   # FastAPI server and /predict endpoint
+├── assets/
+│   ├── hero.svg              # Animated README hero banner
+│   ├── architecture.svg      # Animated end-to-end pipeline diagram
+│   ├── metrics.svg           # Animated CV & test performance chart
+│   └── footer.svg            # Animated README footer
 ├── static/
-│   ├── index.html            # Credit Ledger UI markup
-│   ├── styles.css            # Dark navy/blue/orange stylesheet
-│   └── app.js                # Form logic, live ratio, and gauge updates
-├── Credit_Risk.ipynb         # EDA, training, tuning, calibration, and SHAP analysis
+│   ├── index.html            # Credit Ledger dashboard markup
+│   ├── styles.css            # Dark navy / blue / orange theme
+│   └── app.js                # Live ratio bar, API calls, SVG gauge logic
+├── main.py                   # FastAPI server & POST /predict endpoint
+├── Credit_Risk.ipynb         # EDA, modeling, calibration, SHAP & export
 ├── credit_risk_dataset.csv   # Source dataset (32,581 rows × 12 columns)
-├── credit_risk_model.pkl     # Saved calibrated XGBoost pipeline
-├── best_threshold.pkl        # Saved classification threshold
+├── credit_risk_model.pkl     # Serialized calibrated XGBoost pipeline
+├── best_threshold.pkl        # Serialized decision threshold
 ├── requirements.txt          # Runtime dependencies
-└── render.yaml               # Render deployment configuration
+└── render.yaml               # Render deployment blueprint
 ```
+
+</details>
 
 ---
 
-## Getting Started
+## Model Performance
 
-### Prerequisites
-- Python **3.10** (matches the serialized model environment; key versions used during training: `xgboost 2.1.4`, `scikit-learn 1.7.2`, `numpy 2.2.6`, `shap 0.49.1`).
+Evaluated on `loan_status` (`0` = repaid, `1` = defaulted) across the cleaned credit dataset (**6,305** held-out test loans: `4,943` repaid, `1,362` defaulted).
 
-### Installation
+<div align="center">
+  <img src="./assets/metrics.svg" alt="Animated comparison of Logistic Regression vs XGBoost across 5-fold CV and held-out test set" width="100%" />
+</div>
+
+<br />
+
+| Split | Model | ROC-AUC | Accuracy | Precision | Recall | F1 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **5-Fold Stratified CV** | Logistic Regression | 0.8705 | 0.8116 | 0.5448 | 0.7781 | 0.6408 |
+| **5-Fold Stratified CV** | **XGBoost** | **0.9388** | **0.9105** | **0.7978** | **0.7859** | **0.7914** |
+| **Held-Out Test Set** | Baseline Logistic Regression | — | 0.82 | 0.56 | 0.79 | 0.65 |
+| **Held-Out Test Set** | **Tuned XGBoost** (`RandomizedSearchCV`) | — | **0.92** | **0.84** | **0.80** | **0.82** |
+
+> [!NOTE]
+> **SHAP Explainability Scope:** Global (`shap.summary_plot`) and local (`shap.plots.waterfall`) SHAP explanations are implemented in [Credit_Risk.ipynb](Credit_Risk.ipynb) (`shap 0.49.1`, `xgboost 2.1.4`, `scikit-learn 1.7.2`, `numpy 2.2.6`). They are **not** currently returned by the `/predict` API endpoint. To re-run the notebook end to end, also install Jupyter, `shap`, `matplotlib`, `seaborn`, and `scipy`.
+
+> [!WARNING]
+> **Known Issue — Saved Threshold (`best_threshold.pkl`):** In cell 51 of [Credit_Risk.ipynb](Credit_Risk.ipynb), the F1 formula subtracts instead of multiplying:
+> ```python
+> f1 = 2 * (precisions - recalls) / (precisions + recalls + 1e-9)
+> ```
+> Because of this typo, `best_threshold.pkl` is currently saved as **`0.99965` (`99.96%`)**, causing nearly every application to return `"Low Risk"`. Replacing `-` with `*` (`precisions * recalls`), evaluating on `calibrated_model` probabilities, and re-saving `best_threshold.pkl` will fix the risk classification cutoff.
+
+---
+
+## Quick Start
+
+### 1. Set up the environment (Python 3.10 recommended)
 
 ```powershell
-# Create and activate a virtual environment (Windows PowerShell)
+# Windows PowerShell
 py -3.10 -m venv venv
 .\venv\Scripts\Activate.ps1
-
-# Install runtime dependencies
 pip install -r requirements.txt
 ```
 
-On macOS/Linux:
-
 ```bash
+# macOS / Linux
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Run the Web App Locally
+### 2. Launch the server
 
 ```powershell
 uvicorn main:app --reload
 ```
 
-> **Tip:** If you moved the project folder and see a `Fatal error in launcher` error for `uvicorn.exe`, run `python -m uvicorn main:app --reload` instead (or recreate `venv`).
+> [!TIP]
+> If you moved the project folder and hit `Fatal error in launcher` when calling `uvicorn`, run `python -m uvicorn main:app --reload` instead (or recreate `venv`).
 
-Once running, open:
-- **Web UI:** http://127.0.0.1:8000  
-  Click **Load example** → **Assess risk** to test a prediction immediately.
-- **Interactive API Docs (Swagger):** http://127.0.0.1:8000/docs
+### 3. Open the app
+
+| Interface | URL | Purpose |
+| :--- | :--- | :--- |
+| **Credit Ledger UI** | http://127.0.0.1:8000 | Enter borrower/loan details or click **Load example** → **Assess risk** |
+| **Swagger API Docs** | http://127.0.0.1:8000/docs | Inspect schemas and test `POST /predict` interactively |
 
 ---
 
@@ -89,25 +144,29 @@ Once running, open:
 
 ### `POST /predict`
 
-Evaluates a single loan application and returns the predicted default probability and risk label.
+Accepts a validated `LoanApplication` JSON payload and returns the predicted default probability, binary risk decision, cutoff threshold, and display label.
 
-**Request body (JSON)**
+<details>
+<summary><b>📋 Input Fields (11 features)</b></summary>
 
-| Field | Type | Description |
+| Field | Type | Values / Description |
 | :--- | :--- | :--- |
-| `person_age` | `int` | Borrower age in years |
+| `person_age` | `int` | Borrower age (years) |
 | `person_income` | `float` | Annual income (USD) |
-| `person_home_ownership` | `str` | `RENT`, `MORTGAGE`, `OWN`, or `OTHER` |
-| `person_emp_length` | `float` | Employment length in years |
-| `loan_intent` | `str` | `DEBTCONSOLIDATION`, `EDUCATION`, `HOMEIMPROVEMENT`, `MEDICAL`, `PERSONAL`, or `VENTURE` |
-| `loan_grade` | `str` | Loan grade (`A`–`G`) |
+| `person_home_ownership` | `str` | `RENT`, `MORTGAGE`, `OWN`, `OTHER` |
+| `person_emp_length` | `float` | Employment length (years) |
+| `loan_intent` | `str` | `DEBTCONSOLIDATION`, `EDUCATION`, `HOMEIMPROVEMENT`, `MEDICAL`, `PERSONAL`, `VENTURE` |
+| `loan_grade` | `str` | `A` – `G` |
 | `loan_amnt` | `float` | Requested loan amount (USD) |
 | `loan_int_rate` | `float` | Interest rate (%) |
-| `loan_percent_income` | `float` | Loan amount divided by annual income (auto-computed in the UI) |
+| `loan_percent_income` | `float` | `loan_amnt / person_income` (auto-calculated in the UI) |
 | `cb_person_default_on_file` | `str` | Prior default on file (`Y` or `N`) |
-| `cb_person_cred_hist_length` | `int` | Credit history length in years |
+| `cb_person_cred_hist_length` | `int` | Credit history length (years) |
 
-**Example request**
+</details>
+
+<details>
+<summary><b>⚡ Example Request &amp; Response</b></summary>
 
 ```bash
 curl -X POST http://127.0.0.1:8000/predict \
@@ -127,8 +186,6 @@ curl -X POST http://127.0.0.1:8000/predict \
   }'
 ```
 
-**Example response**
-
 ```json
 {
   "default_probability": 0.025291675732078446,
@@ -138,40 +195,24 @@ curl -X POST http://127.0.0.1:8000/predict \
 }
 ```
 
----
-
-## Model Performance
-
-Metrics recorded in [Credit_Risk.ipynb](Credit_Risk.ipynb) predicting `loan_status` (`0` = repaid, `1` = defaulted) across the cleaned dataset (test split: `6,305` rows — `4,943` repaid, `1,362` defaulted).
-
-### 5-Fold Stratified Cross-Validation
-
-| Model | ROC-AUC | Accuracy | Precision | Recall | F1 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Logistic Regression | 0.8705 | 0.8116 | 0.5448 | 0.7781 | 0.6408 |
-| XGBoost | 0.9388 | 0.9105 | 0.7978 | 0.7859 | 0.7914 |
-
-### Test Set Comparison
-
-| Model | Accuracy | Precision | Recall | F1 |
-| :--- | :---: | :---: | :---: | :---: |
-| Baseline Logistic Regression | 0.82 | 0.56 | 0.79 | 0.65 |
-| Tuned XGBoost (`RandomizedSearchCV`) | 0.92 | 0.84 | 0.80 | 0.82 |
-
-> **SHAP Explainability:** Global (`shap.summary_plot`) and individual (`shap.plots.waterfall`) SHAP explanations are generated inside [Credit_Risk.ipynb](Credit_Risk.ipynb) and are not currently returned by the `/predict` API endpoint. To run the notebook from scratch, install Jupyter and `shap`, `matplotlib`, `seaborn`, and `scipy` in addition to `requirements.txt`.
-
----
-
-## Known Issue
-
-- **Saved classification threshold (`best_threshold.pkl`):** In the threshold-optimization cell of [Credit_Risk.ipynb](Credit_Risk.ipynb) (cell 51), the F1 formula currently subtracts instead of multiplying (`2 * (precisions - recalls) / (precisions + recalls + 1e-9)`). This caused `best_threshold.pkl` to be saved as **`0.99965` (`99.96%`)**, so almost all predictions classify as `"Low Risk"` regardless of default probability. Fix the operator to `*` (`precisions * recalls`), compute probabilities from the final model (`calibrated_model`), and re-save `best_threshold.pkl` to restore accurate risk labels.
+</details>
 
 ---
 
 ## Deployment
 
-This repository includes [render.yaml](render.yaml) for deployment on [Render](https://render.com):
+Configured for one-click deployment on **Render** via [render.yaml](render.yaml):
 
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
-- **Auto-deploy:** enabled
+| Setting | Value |
+| :--- | :--- |
+| **Service Name** | `credit-ledger` |
+| **Runtime / Plan** | `python` / `free` |
+| **Build Command** | `pip install -r requirements.txt` |
+| **Start Command** | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
+| **Auto Deploy** | `true` |
+
+---
+
+<div align="center">
+  <img src="./assets/footer.svg" alt="Credit Ledger footer" width="100%" />
+</div>
