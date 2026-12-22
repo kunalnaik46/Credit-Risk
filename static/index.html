@@ -3,82 +3,260 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d19">
   <title>Credit Ledger | Risk Assessment</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="shell brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Credit Ledger</div>
-  </header>
-  <main class="shell">
-    <div class="intro">
-      <h1>Credit risk assessment</h1>
-      <p>Enter borrower and loan details to estimate the probability of default.</p>
-    </div>
-    <div class="workspace">
-      <form id="assessment" class="panel">
-        <div class="panel-heading">
-          <h2>Loan application</h2>
-          <button type="button" id="example" class="secondary">Load example</button>
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="brand-text">
+          <span class="brand-name">Credit Ledger</span>
+          <span class="brand-tag">Risk Analytics</span>
         </div>
+      </div>
+      <nav class="topbar-nav" aria-label="Workspace navigation">
+        <span class="status-pill"><span class="pulse" aria-hidden="true"></span>Model Ready</span>
+        <a class="nav-link" href="/docs" target="_blank" rel="noopener">API Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">Underwriting Workspace</p>
+      <h1>Credit risk <span class="accent-text">assessment</span></h1>
+      <p class="intro-copy">Evaluate borrower creditworthiness and estimate default probability in real time against the calibrated decision threshold.</p>
+    </section>
+
+    <div class="workspace">
+      <form id="assessment" class="panel form-panel" novalidate>
+        <div class="panel-heading">
+          <div>
+            <h2>Loan application</h2>
+            <p class="panel-sub">Enter all 10 fields below — loan-to-income ratio updates automatically.</p>
+          </div>
+          <button type="button" id="example" class="btn secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.5-6.5-2.1 2.1M7.6 16.4l-2.1 2.1m0-13 2.1 2.1m8.8 8.8 2.1 2.1"/></svg>
+            Load example
+          </button>
+        </div>
+
         <fieldset>
-          <legend>Borrower profile</legend>
+          <legend>
+            <span class="step-num">01</span>
+            Borrower profile
+          </legend>
           <div class="fields">
-            <label>Age (years)<input name="person_age" type="number" min="1" step="1" placeholder="32" required></label>
-            <label>Annual income<input name="person_income" type="number" min="0.01" step="any" placeholder="65000" required></label>
-            <label>Home ownership<select name="person_home_ownership" required>
-              <option value="">Select ownership</option><option value="RENT">Rent</option><option value="MORTGAGE">Mortgage</option><option value="OWN">Own</option><option value="OTHER">Other</option>
-            </select></label>
-            <label>Employment length (years)<input name="person_emp_length" type="number" min="0" step="any" placeholder="6" required></label>
+            <label>
+              <span class="label-text">Age <span class="label-hint">years</span></span>
+              <input name="person_age" type="number" min="1" step="1" placeholder="32" inputmode="numeric" required>
+            </label>
+            <label>
+              <span class="label-text">Annual income <span class="label-hint">USD</span></span>
+              <span class="input-wrap has-prefix">
+                <span class="adorn prefix" aria-hidden="true">$</span>
+                <input name="person_income" type="number" min="0.01" step="any" placeholder="65000" inputmode="decimal" required>
+              </span>
+            </label>
+            <label>
+              <span class="label-text">Home ownership</span>
+              <select name="person_home_ownership" required>
+                <option value="">Select ownership</option>
+                <option value="RENT">Rent</option>
+                <option value="MORTGAGE">Mortgage</option>
+                <option value="OWN">Own</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </label>
+            <label>
+              <span class="label-text">Employment length <span class="label-hint">years</span></span>
+              <input name="person_emp_length" type="number" min="0" step="any" placeholder="6" inputmode="decimal" required>
+            </label>
           </div>
         </fieldset>
+
         <fieldset>
-          <legend>Loan terms</legend>
+          <legend>
+            <span class="step-num">02</span>
+            Loan terms
+          </legend>
           <div class="fields">
-            <label>Loan purpose<select name="loan_intent" required>
-              <option value="">Select purpose</option><option value="DEBTCONSOLIDATION">Debt consolidation</option><option value="EDUCATION">Education</option><option value="HOMEIMPROVEMENT">Home improvement</option><option value="MEDICAL">Medical</option><option value="PERSONAL">Personal</option><option value="VENTURE">Venture</option>
-            </select></label>
-            <label>Loan grade<select name="loan_grade" required>
-              <option value="">Select grade</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
-            </select></label>
-            <label>Loan amount<input name="loan_amnt" type="number" min="0.01" step="any" placeholder="12000" required></label>
-            <label>Interest rate (%)<input name="loan_int_rate" type="number" min="0" step="any" placeholder="11.5" required></label>
-            <div class="derived"><span>Loan amount as % of income</span><output id="ratio">—</output></div>
+            <label>
+              <span class="label-text">Loan purpose</span>
+              <select name="loan_intent" required>
+                <option value="">Select purpose</option>
+                <option value="DEBTCONSOLIDATION">Debt consolidation</option>
+                <option value="EDUCATION">Education</option>
+                <option value="HOMEIMPROVEMENT">Home improvement</option>
+                <option value="MEDICAL">Medical</option>
+                <option value="PERSONAL">Personal</option>
+                <option value="VENTURE">Venture</option>
+              </select>
+            </label>
+            <label>
+              <span class="label-text">Loan grade</span>
+              <select name="loan_grade" required>
+                <option value="">Select grade</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+                <option>D</option>
+                <option>E</option>
+                <option>F</option>
+                <option>G</option>
+              </select>
+            </label>
+            <label>
+              <span class="label-text">Loan amount <span class="label-hint">USD</span></span>
+              <span class="input-wrap has-prefix">
+                <span class="adorn prefix" aria-hidden="true">$</span>
+                <input name="loan_amnt" type="number" min="0.01" step="any" placeholder="12000" inputmode="decimal" required>
+              </span>
+            </label>
+            <label>
+              <span class="label-text">Interest rate</span>
+              <span class="input-wrap has-suffix">
+                <input name="loan_int_rate" type="number" min="0" step="any" placeholder="11.5" inputmode="decimal" required>
+                <span class="adorn suffix" aria-hidden="true">%</span>
+              </span>
+            </label>
+
+            <div class="derived" id="derived-box">
+              <div class="derived-head">
+                <span class="derived-label">Loan-to-income ratio <span class="derived-auto">Auto</span></span>
+                <output id="ratio">—</output>
+              </div>
+              <div class="derived-track" aria-hidden="true">
+                <span id="ratio-bar"></span>
+              </div>
+            </div>
           </div>
         </fieldset>
+
         <fieldset>
-          <legend>Credit history</legend>
+          <legend>
+            <span class="step-num">03</span>
+            Credit history
+          </legend>
           <div class="fields">
-            <label>Prior default on file<select name="cb_person_default_on_file" required>
-              <option value="">Select an answer</option><option value="N">No</option><option value="Y">Yes</option>
-            </select></label>
-            <label>Credit history length (years)<input name="cb_person_cred_hist_length" type="number" min="0" step="1" placeholder="8" required></label>
+            <label>
+              <span class="label-text">Prior default on file</span>
+              <select name="cb_person_default_on_file" required>
+                <option value="">Select an answer</option>
+                <option value="N">No</option>
+                <option value="Y">Yes</option>
+              </select>
+            </label>
+            <label>
+              <span class="label-text">Credit history length <span class="label-hint">years</span></span>
+              <input name="cb_person_cred_hist_length" type="number" min="0" step="1" placeholder="8" inputmode="numeric" required>
+            </label>
           </div>
         </fieldset>
+
         <div class="actions">
-          <button type="submit" id="submit">Assess risk</button>
-          <button type="reset" id="reset" class="secondary">Clear form</button>
+          <button type="submit" id="submit" class="btn primary">
+            <span>Assess risk</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button type="reset" id="reset" class="btn ghost">Clear form</button>
         </div>
       </form>
-      <section class="panel results" aria-labelledby="result-title">
-        <h2 id="result-title">Assessment result</h2>
+
+      <aside class="panel results" aria-labelledby="result-title">
+        <div class="results-head">
+          <h2 id="result-title">Assessment result</h2>
+          <span class="endpoint-tag">Live score</span>
+        </div>
+
         <div aria-live="polite" aria-atomic="true">
           <div id="empty" class="empty">
-            <span class="result-icon" aria-hidden="true"><span></span></span>
-            <p id="status">Submit an application to see the model’s risk classification and estimated default probability.</p>
+            <span class="result-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10m6 10V4M6 20v-4"/></svg>
+            </span>
+            <p class="empty-title">Awaiting application</p>
+            <p id="status" class="empty-copy">Submit an application to see the model’s risk classification and estimated default probability.</p>
+            <div class="meta-strip">
+              <div class="meta-item"><span>Inputs</span><strong>11 factors</strong></div>
+              <div class="meta-item"><span>Scoring</span><strong>Real-time</strong></div>
+              <div class="meta-item"><span>Output</span><strong>Probability</strong></div>
+            </div>
           </div>
-          <div id="result" hidden>
-            <p id="classification" class="classification"></p>
-            <p class="metric-label">Estimated default probability</p>
-            <p id="probability" class="probability"></p>
-            <div class="scale" aria-hidden="true"><span id="fill"></span><span id="marker"></span></div>
-            <div class="scale-labels" aria-hidden="true"><span>0%</span><span>100%</span></div>
-            <p class="threshold">Model threshold <strong id="threshold"></strong></p>
+
+          <div id="result" class="result-body" hidden>
+            <div class="badge-row">
+              <p id="classification" class="classification"><span class="dot" aria-hidden="true"></span><span id="classification-text">Low Risk</span></p>
+              <span id="delta-chip" class="delta-chip"></span>
+            </div>
+
+            <div class="gauge-wrap">
+              <svg class="gauge" viewBox="0 0 240 130" role="img" aria-label="Default probability gauge">
+                <defs>
+                  <linearGradient id="gaugeLowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2563eb"/>
+                    <stop offset="100%" stop-color="#38bdf8"/>
+                  </linearGradient>
+                  <linearGradient id="gaugeHighGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                </defs>
+                <path class="gauge-track" d="M 32 114 A 88 88 0 0 1 208 114"/>
+                <path id="gauge-fill" class="gauge-fill" d="M 32 114 A 88 88 0 0 1 208 114"/>
+                <line id="gauge-threshold" class="gauge-threshold" x1="120" y1="15" x2="120" y2="37"/>
+              </svg>
+              <div class="gauge-center">
+                <p id="probability" class="probability">0%</p>
+              </div>
+            </div>
+            <p class="metric-label gauge-caption">Estimated default probability</p>
+
+            <div class="bar-card">
+              <div class="bar-header">
+                <span>Probability vs. threshold</span>
+                <span class="threshold-inline">Cutoff <strong id="threshold">0%</strong></span>
+              </div>
+              <div class="scale" aria-hidden="true">
+                <span id="fill"></span>
+                <span id="marker"></span>
+              </div>
+              <div class="scale-labels" aria-hidden="true">
+                <span>0%</span>
+                <span>50%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-card">
+                <span>Loan amount</span>
+                <strong id="summary-amount">—</strong>
+              </div>
+              <div class="summary-card">
+                <span>Loan-to-income</span>
+                <strong id="summary-ratio">—</strong>
+              </div>
+              <div class="summary-card">
+                <span>vs. threshold</span>
+                <strong id="summary-delta">—</strong>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </aside>
     </div>
   </main>
+
+  <footer class="shell footer">
+    <span>Credit Ledger · Credit Risk Assessment Interface</span>
+    <span>Predictions powered by your local FastAPI scoring service</span>
+  </footer>
 </body>
 </html>
