@@ -5,15 +5,24 @@
 <br />
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.10-2563eb?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10" />
-  <img src="https://img.shields.io/badge/XGBoost-2.1.4-ea580c?style=for-the-badge&logo=xgboost&logoColor=white" alt="XGBoost 2.1.4" />
-  <img src="https://img.shields.io/badge/scikit--learn-1.7.2-1d4ed8?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.7.2" />
-  <img src="https://img.shields.io/badge/SHAP-0.49.1-f97316?style=for-the-badge" alt="SHAP 0.49.1" />
-  <img src="https://img.shields.io/badge/FastAPI-Serving-0f172a?style=for-the-badge&logo=fastapi&logoColor=60a5fa" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Deploy-Render-0f172a?style=for-the-badge&logo=render&logoColor=fb923c" alt="Render Deployment" />
+  <a href="https://credit-risk-assistant.onrender.com/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Open%20App-ea580c?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo" />
+  </a>
+  <a href="https://credit-risk-assistant.onrender.com/docs">
+    <img src="https://img.shields.io/badge/API%20Docs-Swagger%20UI-2563eb?style=for-the-badge&logo=fastapi&logoColor=white" alt="Swagger API Docs" />
+  </a>
 </p>
 
 <p>
+  <img src="https://img.shields.io/badge/Python-3.10-2563eb?style=flat-square&logo=python&logoColor=white" alt="Python 3.10" />
+  <img src="https://img.shields.io/badge/XGBoost-2.1.4-ea580c?style=flat-square&logo=xgboost&logoColor=white" alt="XGBoost 2.1.4" />
+  <img src="https://img.shields.io/badge/scikit--learn-1.7.2-1d4ed8?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.7.2" />
+  <img src="https://img.shields.io/badge/SHAP-0.49.1-f97316?style=flat-square" alt="SHAP 0.49.1" />
+  <img src="https://img.shields.io/badge/FastAPI-Serving-0f172a?style=flat-square&logo=fastapi&logoColor=60a5fa" alt="FastAPI" />
+</p>
+
+<p>
+  <a href="https://credit-risk-assistant.onrender.com/">Live Demo</a> &nbsp;&bull;&nbsp;
   <a href="#overview">Overview</a> &nbsp;&bull;&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;&bull;&nbsp;
   <a href="#model-performance">Performance</a> &nbsp;&bull;&nbsp;
@@ -205,8 +214,10 @@ Configured for one-click deployment on **Render** via [render.yaml](render.yaml)
 
 | Setting | Value |
 | :--- | :--- |
-| **Service Name** | `credit-ledger` |
-| **Runtime / Plan** | `python` / `free` |
+| **Live URL** | [https://credit-risk-assistant.onrender.com/](https://credit-risk-assistant.onrender.com/) |
+| **Live API Docs** | [https://credit-risk-assistant.onrender.com/docs](https://credit-risk-assistant.onrender.com/docs) |
+| **Service Name** | `credit-ledger` (`render.yaml` blueprint) |
+| **Runtime / Plan** | `python` / `free` *(first request after idle may take ~30–60s to wake up)* |
 | **Build Command** | `pip install -r requirements.txt` |
 | **Start Command** | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
 | **Auto Deploy** | `true` |
